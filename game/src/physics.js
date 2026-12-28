@@ -3,7 +3,7 @@
 import { SHEET } from './config.js';
 export function stepStone(st, dt, ice, sweeping){
   const sp = Math.hypot(st.vx, st.vy); if (sp <= 0.001){ st.vx = st.vy = 0; return; }
-  const mu = ice.mu * (sweeping ? 0.55 : 1);
+  const mu = ice.mu * (sweeping ? 0.8 : 1);
   const dec = mu * dt, ns = Math.max(0, sp - dec);
   const curl = st.spin * ice.curl * dt * (1.6 - Math.min(1.4, sp)) * (sweeping ? 1.5 : 1);
   const px = -st.vy/sp, py = st.vx/sp;           // perpendicular: curl bends sideways
@@ -24,7 +24,7 @@ export function collideStones(a, b){
 export function anyMoving(stones){ return stones.some(s => s.live && (s.vx||s.vy)); }
 export function launchVelocity(weight, aimX, ice){
   // weight 0..1 maps to a stopping distance from guard-short to through-house
-  const dist = 24 + weight*22, v = Math.sqrt(2*ice.mu*dist);
+  const dist = 24.5 + weight*25, v = Math.sqrt(2*ice.mu*dist);
   const dx = aimX, dy = SHEET.teeY - SHEET.hackY, L = Math.hypot(dx,dy);
   return { vx: v*dx/L, vy: v*dy/L };
 }

@@ -6,7 +6,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 const ENTRY_NAME = 'HAMMERFALL — sweep bends the stone, hammer takes the end';
-const ENTRY_SYSTEMS = '10 ends x 8 stones x 4 shot calls = 320 decisions, 44 named mechanics';
+const ENTRY_SYSTEMS = '10 ends x 8 stones x 4 shot calls = 320 decisions, 44 named mechanics, sweep bends the line';
 void ENTRY_NAME; void ENTRY_SYSTEMS;
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';

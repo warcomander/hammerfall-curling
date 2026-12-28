@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HAMMERFALL — sweep bends the stone, hammer takes the end</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Verdana,Geneva,sans-serif}
+body{background:#06121f;color:#eaf6ff;overflow:hidden}
+#wrap{position:relative;width:1280px;height:480px;margin:0 auto}
+canvas{display:block}
+.hud{position:absolute;pointer-events:none;text-shadow:0 2px 6px #000}
+#topbar{top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:14px;
+ padding:6px 14px;background:linear-gradient(180deg,rgba(4,20,38,.94),rgba(4,20,38,.55))}
+#logo{font-size:26px;font-weight:900;letter-spacing:1px;color:#ffd23f}
+#logo small{display:block;font-size:10px;color:#bfe3ff;letter-spacing:2px}
+.score{display:flex;gap:8px;align-items:center;font-weight:900;font-size:19px}
+.team{padding:4px 12px;border-radius:8px;border:2px solid #fff3}
+#teamYou{background:#8f1d2c}#teamRival{background:#144a8a}
+#endInfo{margin-left:auto;text-align:right;font-weight:900;font-size:16px;color:#ffe9a8}
+#endInfo small{display:block;color:#bfe3ff;font-size:11px;letter-spacing:1px}
+#banner{top:60px;left:50%;transform:translateX(-50%);background:#c1122f;color:#fff;
+ font-weight:900;font-size:21px;padding:7px 22px;border-radius:10px;border:3px solid #ffd23f;
+ white-space:nowrap;box-shadow:0 6px 24px #000a}
+#panel{position:absolute;right:10px;top:118px;width:218px;pointer-events:auto;
+ background:rgba(5,24,44,.88);border:2px solid #3fa7ff;border-radius:12px;padding:10px}
+#panel h3{font-size:12px;letter-spacing:2px;color:#ffd23f;margin-bottom:7px}
+.call{display:flex;gap:8px;width:100%;text-align:left;margin:5px 0;padding:7px 9px;
+ border-radius:9px;border:2px solid #ffffff33;background:#0d2f52;color:#eaf6ff;cursor:pointer}
+.call b{font-size:14px}.call span{display:block;font-size:10.5px;color:#bfe3ff}
+.call .ico{font-size:20px;line-height:1}
+.call.sel{border-color:#ffd23f;background:#5a3a06}
+#weightWrap{margin-top:9px}
+#weightBar{height:16px;background:#0a1c30;border:2px solid #fff5;border-radius:8px;overflow:hidden}
+#weightFill{height:100%;width:45%;background:linear-gradient(90deg,#37d67a,#ffd23f,#ff5a3c)}
+#weightLab{font-size:11px;font-weight:900;color:#ffe9a8;margin-top:3px}
+#throwBtn{width:100%;margin-top:9px;padding:11px;font-size:17px;font-weight:900;border:0;
+ border-radius:10px;background:#ffd23f;color:#3a2400;cursor:pointer}
+#hint{left:12px;bottom:10px;font-size:12.5px;font-weight:700;background:rgba(4,20,38,.8);
+ padding:7px 12px;border-radius:9px;max-width:760px}
+#ticker{left:12px;top:118px;width:230px;background:rgba(5,24,44,.82);border:2px solid #ffffff2e;
+ border-radius:12px;padding:10px;font-size:12px;line-height:1.45}
+#ticker h3{color:#ffd23f;font-size:12px;letter-spacing:2px}
+#menu{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+ background:rgba(3,12,24,.55);pointer-events:auto}
+#menuCard{background:rgba(5,24,44,.95);border:3px solid #ffd23f;border-radius:16px;
+ padding:22px 30px;text-align:center;max-width:640px}
+#menuCard h1{color:#ffd23f;font-size:38px;letter-spacing:1px}
+#menuCard p{margin:9px 0;font-size:14.5px;line-height:1.5}
+#menuCard button{padding:12px 30px;font-size:18px;font-weight:900;border:0;border-radius:10px;
+ background:#ffd23f;color:#3a2400;cursor:pointer;margin:4px}
+</style></head><body>
+<div id="wrap">
+ <div id="scene"></div>
+ <div class="hud" id="topbar">
+  <div id="logo">HAMMERFALL<small>SWEEP BENDS THE STONE</small></div>
+  <div class="score"><div class="team" id="teamYou">YOU 0</div><div>—</div>
+  <div class="team" id="teamRival">RIVAL 0</div></div>
+  <div id="endInfo">END 1 / 10 · HAMMER: YOU<small>10 ENDS × 8 STONES × 4 SHOT CALLS = 320 DECISIONS</small></div>
+ </div>
+ <div class="hud" id="banner">DRAW TO THE BUTTON — HAMMER IN HAND</div>
+ <div class="hud" id="ticker"><h3>SKIP'S BOARD</h3><div id="tickerBody"></div></div>
+ <div id="panel"><h3>SHOT CALL</h3><div id="calls"></div>
+  <div id="weightWrap"><div id="weightBar"><div id="weightFill"></div></div>
+  <div id="weightLab">WEIGHT: DRAW</div></div>
+  <button id="throwBtn">▶ THROW (SPACE)</button></div>
+ <div class="hud" id="hint">Mouse aims · Q/E curl · ↑↓ weight · SPACE throw · scrub mouse / hold S to SWEEP — sweeping bends the line and carries the stone farther.</div>
+ <div id="menu"><div id="menuCard"><h1>HAMMERFALL</h1>
+  <p>Ten ends. Eight stones each. The hammer — last stone — decides every end,
+  and sweeping bends a stone's line while it slides. Draw, guard, freeze, or take out:
+  call the shot, set the weight, then sweep it home.</p>
+  <button id="startBtn">▶ PLAY THE MATCH</button>
+  <button id="howBtn">SHOT CALLS</button>
+  <p id="howText" style="display:none">DRAW settles in the house · GUARD shields the shot stone ·
+  FREEZE stops against a rival stone · TAKEOUT removes it. Free-guard zone: guards cannot be
+  removed before stone 5. Hog line: a stone that stops short is pulled.</p>
+ </div></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body></html>
